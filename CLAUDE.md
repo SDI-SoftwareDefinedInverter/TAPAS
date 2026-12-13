@@ -24,10 +24,11 @@ The board has **no hardware overcurrent protection, no reverse-polarity protecti
 
 ## Host tools
 
-- Python 3 (installed in Phase 0 via winget) with `pyserial` (and `matplotlib` for plots).
+- Python 3.12 at `C:/Users/cooler1989/AppData/Local/Programs/Python/Python312/python.exe` (the `python` on PATH may still be the Microsoft Store stub) with `pyserial` and `matplotlib`.
 - `TAPASCommV1_0.py` / `TAPASstartV1_0.py`: original Raspberry Pi SPI demo (CRC16-CCITT, poly 0x1021, init 0xFFFF).
 - `TapasFlashTool/`: SCI boot-loader flasher (needs hex2000 output).
-- `tools/tapas_psu_diag/` (planned): host tool for the PSU diagnostic channel on SCI-A (SV3: pin 2 = TXDA/GPIO29, pin 4 = RXDA/GPIO28, pin 1 = GND; never connect pin 6 3.3 V from the adapter).
+- `tools/tapas_psu_diag/tapas_psu_diag.py`: host tool for the PSU diagnostic channel on SCI-A (SV3: pin 2 = TXDA/GPIO29, pin 4 = RXDA/GPIO28, pin 1 = GND; never connect pin 6 3.3 V from the adapter). The protocol is in `docs/PSU_diag_protocol.md`. Logs go to `bringup_logs/`.
+- `tools/tapas_psu_diag/loop_sim.py`: offline copy of the firmware control loop against an LC buck model. Keep it in sync with `psu_runLoop` in `psu_ctrl.c`, and run it before changing gains on the bench.
 - The XDS100v2 probe enumerates as USB 0403:A6D0 with two auxiliary COM ports (currently COM7/COM8). Those are **not** the diagnostic UART.
 
 ## Conventions
